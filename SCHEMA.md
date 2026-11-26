@@ -48,7 +48,7 @@ Keys are lowercase. The CLI rejects other keys and wrong types; they are stored 
 
 | collection | attribute keys |
 |---|---|
-| `records` | `artist`, `label`, `year` (int), `format`, `pressing`, `catno`, `barcode`, `country`, `discogs_release_id` (int), `discogs_instance_id` (int), `photo_back` |
+| `records` | `artist`, `label`, `year` (int), `format`, `pressing`, `catno`, `barcode`, `country`, `discogs_release_id` (int), `discogs_instance_id` (int), `photo_back`, `sort_artist`, `orig_year` (int) |
 | `movies` | `director`, `year` (int), `format` |
 | `music` | `artist`, `album`, `year` (int), `format` |
 | `kitchen` | `brand`, `material` |
@@ -61,7 +61,9 @@ One row per physical record. `name` is the album title. `artist` is how it is cr
 the sleeve. `format` is the physical format as written on the release: `LP`, `EP`, `7"`,
 `12"`, `10"`, `CD`, `cassette`. `pressing` says which copy it is when that matters
 (`1st stereo`, `2019 reissue`, `Japan OBI`). `label` is the label name. `category` is a genre
-path such as `jazz/hard-bop` or `rock`.
+path such as `jazz/hard-bop` or `rock`; Joshua's own records use the shelf sections in
+`docs/record-shelving.md` (`classic-rock-pop`, `punk-emo-hardcore`, ...), which also says how
+records are ordered within a section.
 
 The keys added for Discogs intake (all optional, and settable by hand with `--attr`):
 
@@ -73,6 +75,8 @@ The keys added for Discogs intake (all optional, and settable by hand with `--at
 | `discogs_release_id` | the Discogs release (one specific pressing), `https://www.discogs.com/release/<id>`; generated column `a_discogs_release_id`, indexed |
 | `discogs_instance_id` | this copy's instance in the Discogs collection; absent when added with `--no-discogs` |
 | `photo_back` | path to the copy of the back-cover photo (the front is in `photo`) |
+| `sort_artist` | the name the record is filed under on the shelf, surname first for a person (`Joel, Billy`), without a leading "The" (`Beatles`); one name per act, so all of an act's records sit together. Absent when the section files by title |
+| `orig_year` | year the album first came out (the Discogs master's year), for ordering an artist's records oldest first |
 
 `kardex discogs add` fills them from the release: `artist` as credited (Discogs' `(2)` suffix
 dropped), `label` and `catno` from the first label, `year`, `format` (`LP`, `2xLP`, `7"`, ...),

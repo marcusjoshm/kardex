@@ -4,7 +4,8 @@
 COLLECTIONS: dict[str, dict[str, str]] = {
     "records": {"artist": "str", "label": "str", "year": "int", "format": "str", "pressing": "str",
                 "catno": "str", "barcode": "str", "country": "str",
-                "discogs_release_id": "int", "discogs_instance_id": "int", "photo_back": "str"},
+                "discogs_release_id": "int", "discogs_instance_id": "int", "photo_back": "str",
+                "sort_artist": "str", "orig_year": "int"},
     "movies": {"director": "str", "year": "int", "format": "str"},
     "music": {"artist": "str", "album": "str", "year": "int", "format": "str"},
     "kitchen": {"brand": "str", "material": "str"},
